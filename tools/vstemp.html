@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="description" content="Alloy">
+<link rel="shortcut icon" href="../img/favicon.ico">
+<link href=tool.css type="text/css" rel="stylesheet">
+<title>Vintage Story Temperature Calculator</title>
+<h1>Vintage Story Temperature Calculator</h1>
+<p>
+	This should give a typical variance for a location EXCLUDING the climate noise map...
+</p>
+<table id="inputs" oninput="run()">
+	<tr>
+		<th><label for="lat">Latitude: </label></th>
+		<td><input id="lat" type="range" min="-90" max="90" value="45" oninput="document.getElementById('lat_val').innerHTML = this.value"></td>
+		<td><output id="lat_val">45</output>°</td>
+	</tr>
+	<tr>
+		<th><label for="date">Year%: </label></th>
+		<td><input id="date" type="range" min="0" max="100" value="25" oninput="document.getElementById('date_val').innerHTML = this.value"></td>
+		<td><output id="date_val">25</output>%</td>
+	</tr>
+	<tr>
+		<th><label for="hour">Hour: </label></th>
+		<td><input id="hour" type="range" min="0" max="24" value="12" oninput="document.getElementById('hour_val').innerHTML = this.value"></td>
+		<td><output id="hour_val">12</output></td>
+	</tr>
+	<tr>
+		<th><label for="rf">Rainfall%: </label></th>
+		<td><input id="rf" type="range" min="0" max="100" value="50" oninput="document.getElementById('rf_val').innerHTML = this.value"></td>
+		<td><output id="rf_val">50</output>%</td>
+	</tr>
+	<tr>
+		<th><label for="alt">Altitude (ASL): </label></th>
+		<td><input id="alt" type="range" min="0" max="100" value="0" oninput="document.getElementById('alt_val').innerHTML = this.value"></td>
+		<td><output id="alt_val">0</output> m</td>
+	</tr>
+</table>
+<h2>Result:</h2>
+<div id="outputs">
+	Max: <span id="output_max" style="color:#fcc"></span> &deg;C<br>
+	Avg: <span id="output_avg" style="color:#cfc"></span> &deg;C<br>
+	Min: <span id="output_min" style="color:#ccf"></span> &deg;C<br>
+</div>
+<script>
+const get_num = id => +document.getElementById(id).value;
+const set_num = (id, x) => document.getElementById(`output_${id}`).innerHTML = x.toPrecision(4);
+const run = () => {
+	// based on what this says: https://wiki.vintagestory.at/Temperature
+	const lat = get_num('lat');
+	const alt = get_num('alt');
+	const yearly_avg_temp = Math.abs(lat)/90 * -50 + 30 - alt/10*1.5;
+	const seasonal_amplitude = lat/90 * 32.5;
+	const seasonal_offset = -Math.cos(get_num('date')/100*2*Math.PI) * seasonal_amplitude;
+	// date
+	const date_temp = yearly_avg_temp + seasonal_offset;
+	// time
+	const time_amp = get_num('rf')*-.065+9;
+	const time_offset = time_amp * Math.cos(2*Math.PI*(get_num('hour')+8)/24);
+	// set results
+	set_num('max', date_temp+time_offset+4);
+	set_num('avg', date_temp+time_offset);
+	set_num('min', date_temp+time_offset-4);
+};
+run();
+</script>
+</html>
