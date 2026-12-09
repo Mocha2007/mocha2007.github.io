@@ -8,14 +8,9 @@
 <h1>Vintage Story Temperature Calculator</h1>
 <p>
 	This should give a typical variance for a location EXCLUDING the climate noise map...
-	(type "/wgen pos climate")
+	(type "/wgen pos climate" and "/wgen pos latitude" for the non-time information)
 </p>
 <table id="inputs" oninput="run()">
-	<tr>
-		<th><label for="lat">Latitude: </label></th>
-		<td><input id="lat" type="range" min="-90" max="90" value="45" oninput="document.getElementById('lat_val').innerHTML = this.value"></td>
-		<td><output id="lat_val">45</output>°</td>
-	</tr>
 	<tr>
 		<th><label for="date">Year%: </label></th>
 		<td><input id="date" type="range" min="0" max="100" value="25" oninput="document.getElementById('date_val').innerHTML = this.value"></td>
@@ -25,6 +20,11 @@
 		<th><label for="hour">Hour: </label></th>
 		<td><input id="hour" type="range" min="0" max="24" value="12" oninput="document.getElementById('hour_val').innerHTML = this.value"></td>
 		<td><output id="hour_val">12</output></td>
+	</tr>
+	<tr>
+		<th><label for="lat">Latitude: </label></th>
+		<td><input id="lat" type="range" min="-90" max="90" value="45" oninput="document.getElementById('lat_val').innerHTML = this.value"></td>
+		<td><output id="lat_val">45</output>°</td>
 	</tr>
 	<tr>
 		<th><label for="rf">Rainfall%: </label></th>
