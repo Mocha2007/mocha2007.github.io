@@ -37,11 +37,17 @@
 		<td><output id="alt_val">0</output>%</td>
 	</tr>
 </table>
+<hr>
 <h2>Result:</h2>
 <div id="outputs">
+	<h3>Current Time:</h3>
 	Max: <span id="output_max" style="color:#fcc"></span> &deg;C<br>
 	Avg: <span id="output_avg" style="color:#cfc"></span> &deg;C<br>
 	Min: <span id="output_min" style="color:#ccf"></span> &deg;C<br>
+	<h3>Annual Extremes:</h3>
+	Max: <span id="output_max_year" style="color:#fcc"></span> &deg;C<br>
+	Avg: <span id="output_avg_year" style="color:#cfc"></span> &deg;C<br>
+	Min: <span id="output_min_year" style="color:#ccf"></span> &deg;C<br>
 </div>
 <script>
 const get_num = id => +document.getElementById(id).value;
@@ -62,6 +68,9 @@ const run = () => {
 	set_num('max', date_temp+time_offset+4);
 	set_num('avg', date_temp+time_offset);
 	set_num('min', date_temp+time_offset-4);
+	set_num('max_year', yearly_avg_temp+time_amp+seasonal_amplitude+4);
+	set_num('avg_year', yearly_avg_temp);
+	set_num('min_year', yearly_avg_temp-time_amp-seasonal_amplitude-4);
 };
 run();
 </script>
