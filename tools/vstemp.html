@@ -52,11 +52,12 @@
 <script>
 const get_num = id => +document.getElementById(id).value;
 const set_num = (id, x) => document.getElementById(`output_${id}`).innerHTML = x.toPrecision(4);
+const clamp = (x, min, max) => Math.min(Math.max(x, min), max);
 const run = () => {
 	// based on what this says: https://wiki.vintagestory.at/Temperature
 	const lat = get_num('lat');
 	const alt = get_num('alt');
-	const yearly_avg_temp = Math.abs(lat)/90 * -50 + 30 - alt/10*1.5;
+	const yearly_avg_temp = clamp(Math.abs(lat)/90 * -50 + 30 - alt/10*1.5, 40, -20);
 	const seasonal_amplitude = lat/90 * 32.5;
 	const seasonal_offset = -Math.cos(get_num('date')/100*2*Math.PI) * seasonal_amplitude;
 	// date
